@@ -30,6 +30,19 @@ the matching `tpl-` template name and the template relationship, and the
 TemplateVM class. Each hint carries `evidence="naming_only"`,
 `managed="unknown"` and `provenance="unverified"`.
 
+The table compares naming conventions with explicit deployment records. No tag,
+label or Salt state is ever treated as absolute proof of provenance.
+
+| Signal | What it can establish | Limits and false-positive risk | In schema v1 | Used by Daedalus |
+|---|---|---|---|---|
+| Naming convention alone | A name resembles a Qusal-style role, e.g. `sys-wireguard`. | Any user can pick the same name; no link to management. | Yes (name) | No — never reported alone. |
+| Naming convention and template relationship | The name pattern and a `tpl-` template link agree. | Still a coincidence; a manual setup can mimic it. | Yes (name, template) | Yes — `evidence="naming_only"`. |
+| Template class | The linked template is a `TemplateVM`, consistent with a managed base. | A class does not record who created or manages the qube. | Yes (class) | Yes — required for a hint. |
+| Qubes tags | A tag could name a management tool or state. | Free-form and user-editable; can be spoofed or stale. | No | No — not collected. |
+| Qubes labels | A label is a visual or colour attribute. | Cosmetic and user-set; no provenance meaning. | No | No — not collected. |
+| Explicit deployment records | An external record states which state deployed the qube. | Authoritative only if trusted and current; not in v1. | No | No — out of scope. |
+| Salt traces or states | A Salt state or its output names the target. | Requires reading untrusted content; can be stale or forged. | No | No — Salt is never executed. |
+
 Signals that would be stronger — Qubes tags, labels or Salt state records — are
 not part of inventory v1 and are never collected. Salt content is never
 executed, so a hint is a coincidence to review, not proof of management. Do not

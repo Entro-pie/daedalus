@@ -4,42 +4,49 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from daedalus.model import load, validate
-from daedalus.analysis import conventions
+from daedalus.model import validate
+from daedalus.analysis import diagnose, conventions
 
-DEMO = ROOT / "examples/demo.json"
+
+def qube(name, klass, template, provides_network=False):
+    return {"name": name, "class": klass, "template": template,
+            "netvm": {"origin": "explicit", "value": None},
+            "provides_network": provides_network}
+
+
+def inventory(link):
+    """Structurally coherent inventory. link=True links sys-wireguard to its tpl- template."""
+    return {
+        "schema_version": 1,
+        "complete": True,
+        "qubes": [
+            qube("sys-wireguard", "AppVM", "tpl-sys-wireguard" if link else "modele"),
+            qube("tpl-sys-wireguard", "TemplateVM", None),
+            qube("modele", "TemplateVM", None),
+        ],
+        "warnings": [],
+    }
 
 
 class ProvenanceSignals(unittest.TestCase):
     """D08: naming coincidence is never ownership, and provenance stays unverified."""
 
-    def setUp(self):
-        self.data = load(DEMO)
-        self.vault, self.demo, self.model, self.exit = self.data["qubes"]
-
-    def linked_pair(self):
-        self.exit["name"] = self.demo["netvm"]["value"] = "sys-wireguard"
-        self.model["name"] = "tpl-sys-wireguard"
-        for q in (self.vault, self.demo, self.exit):
-            q["template"] = self.model["name"]
-        return validate(self.data)
-
     def test_hint_never_claims_ownership(self):
-        hint = conventions(self.linked_pair())[0]
+        hint = conventions(validate(inventory(link=True)))[0]
         self.assertEqual(hint["managed"], "unknown")
         self.assertEqual(hint["provenance"], "unverified")
 
     def test_name_only_coincidence_is_not_reported(self):
-        self.exit["name"] = self.demo["netvm"]["value"] = "sys-wireguard"
-        self.model["name"] = "tpl-sys-wireguard"
-        # Names match the convention but no template relationship exists.
-        self.assertEqual(conventions(validate(self.data)), [])
+        data = validate(inventory(link=False))
+        self.assertEqual(diagnose(data), [])
+        self.assertEqual(conventions(data), [])
 
     def test_non_template_class_is_not_reported(self):
-        data = self.linked_pair()
+        data = validate(inventory(link=True))
         for q in data["qubes"]:
             if q["name"] == "tpl-sys-wireguard":
                 q["class"] = "AppVM"
+        self.assertEqual(diagnose(data), [])
         self.assertEqual(conventions(data), [])
 
 

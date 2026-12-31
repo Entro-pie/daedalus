@@ -10,6 +10,9 @@ def parser():
     root = argparse.ArgumentParser(prog="daedalus", description="Offline Qubes inventory analysis")
     root.add_argument("--version", action="version", version=__version__)
     commands = root.add_subparsers(dest="action", required=True)
+    view = commands.add_parser("map", help="Offline HTML inventory with pseudonyms")
+    view.add_argument("file")
+    view.add_argument("--private", action="store_true", help="Retain real names")
     diff = commands.add_parser("diff", help="Compare private files by name")
     diff.add_argument("file")
     diff.add_argument("after")
@@ -85,6 +88,10 @@ def main(argv=None):
     except (Invalid, OSError) as exc:
         print(str(exc) if isinstance(exc, Invalid) else "Cannot read file", file=sys.stderr)
         return 2
+    if args.action == "map":
+        from .visual import render
+        print(render(data, private=args.private))
+        return 0 if data["complete"] else 3
     if args.action == "conventions" and args.sanitize:
         print("Naming evidence unavailable after sanitization", file=sys.stderr)
         return 2

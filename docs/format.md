@@ -11,3 +11,13 @@ The reference validator is src/daedalus/model.py. Input is a regular UTF-8 JSON 
 - The report shows a dash for null templates; consult warnings for unavailable properties. Edges point from a consumer to its provider or template. An unresolved link is shown even if the target is missing.
 
 The prototype does not infer a live VPN state or apply policies. If you add fields, test their behavior in validation, sanitized exports, warnings, reports, comparisons and upgrade paths.
+
+## Collector boundaries
+
+The schema also accepts AdminVM for external snapshots. The experimental collector
+skips dom0 by name and only recognizes the four documented guest classes.
+Any other guest class is Unknown with a class warning. A DispVM may refer to a
+disposable template through its template property. Failure to determine NetVM
+inheritance makes the entire network property unknown. Missing or non-boolean
+backup and provider flags produce null plus a warning. A known false is a
+successful read. No guest is started to resolve an unavailable property.

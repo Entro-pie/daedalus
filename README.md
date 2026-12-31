@@ -35,4 +35,4 @@ Use `python3 run.py export examples/demo.json --sanitize` for pseudonyms or `--p
 - Exit codes: 0 completed, 1 findings in doctor, unresolved traces or differences in diff, 2 invalid input or usage, 3 partial data (takes precedence). A valid report can contain findings. Review stdout even on status 3.
 - [Schema notes](docs/format.md) · [Agent handoff](AGENTS.md) · [Passage de relais en français](docs/reprise.md).
 
-Private prototype. No public licensing decision has been made. No Qusal implementation is bundled.
+Public alpha under the [MIT license](LICENSE). Use synthetic data for public issues and pull requests. See [contributor guidance](AGENTS.md). No Qusal implementation is bundled.

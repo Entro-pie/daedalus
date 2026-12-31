@@ -43,7 +43,9 @@ label or Salt state is ever treated as absolute proof of provenance.
 | Explicit deployment records | An external record states which state deployed the qube. | Authoritative only if trusted and current; not in v1. | No | No — out of scope. |
 | Salt traces or states | A Salt state or its output names the target. | Requires reading untrusted content; can be stale or forged. | No | No — Salt is never executed. |
 
-Signals that would be stronger — Qubes tags, labels or Salt state records — are
-not part of inventory v1 and are never collected. Salt content is never
-executed, so a hint is a coincidence to review, not proof of management. Do not
-treat a hint as ownership, and do not publish a hint as a verified fact.
+Qubes tags and Salt state records could be stronger evidence if they were
+trusted and current, but they are not part of inventory v1 and are never
+collected. Qubes labels are cosmetic and carry no provenance meaning. Salt
+content is never executed, so a hint is a coincidence to review, not proof of
+management. Do not treat a hint as ownership, and do not publish a hint as a
+verified fact.

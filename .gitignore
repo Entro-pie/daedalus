@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+
+# Editor and OS
+.DS_Store
+*.swp
+
+# Local session notes (never published)
+SESSION.md
+
+# Generated maps and reports (never published)
+map.html
+*.map.html

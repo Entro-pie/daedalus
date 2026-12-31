@@ -45,9 +45,10 @@ def collect(domains, vaults=()):
                     "value": name_of(vm.netvm)}
 
         def get_class():
-            if vm.klass not in ("AppVM", "DispVM", "StandaloneVM", "TemplateVM"):
+            kind = vm.klass
+            if kind not in ("AppVM", "DispVM", "StandaloneVM", "TemplateVM"):
                 raise ValueError("unrecognized VM class")
-            return vm.klass
+            return kind
 
         kind = read("class", get_class, "Unknown")
         template = None

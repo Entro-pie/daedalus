@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "qubes": [
+    {
+      "name": "coffre",
+      "class": "AppVM",
+      "template": "modele",
+      "netvm": {
+        "origin": "explicit",
+        "value": "sortie"
+      },
+      "provides_network": false,
+      "role": "vault"
+    },
+    {
+      "name": "demo",
+      "class": "AppVM",
+      "template": "modele",
+      "netvm": {
+        "origin": "inherited",
+        "value": "sortie"
+      },
+      "provides_network": false
+    },
+    {
+      "name": "modele",
+      "class": "TemplateVM",
+      "template": null,
+      "netvm": {
+        "origin": "explicit",
+        "value": null
+      },
+      "provides_network": false
+    },
+    {
+      "name": "sortie",
+      "class": "AppVM",
+      "template": "modele",
+      "netvm": {
+        "origin": "explicit",
+        "value": "demo"
+      },
+      "provides_network": true,
+      "include_in_backups": false
+    }
+  ],
+  "warnings": []
+}

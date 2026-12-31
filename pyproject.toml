@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olympelabs-daedalus"
+version = "0.1.0a1"
+requires-python = ">=3.10"
+description = "Read-only Qubes inventory analysis, offline"
+dependencies = []
+
+[project.scripts]
+daedalus = "daedalus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

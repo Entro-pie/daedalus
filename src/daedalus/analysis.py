@@ -106,7 +106,13 @@ def changes(before, after):
 
 
 def conventions(data):
-    """Report only naming coincidences, never a trusted provenance."""
+    """Report naming coincidences only. Provenance stays unverified.
+
+    The strongest offline signal used here is a naming convention combined with
+    the matching template relationship and class. Qubes tags, labels or Salt
+    state records would be stronger evidence, but they are not collected and
+    Salt content is never executed. A name match alone is never ownership.
+    """
     nodes = {q["name"]: q for q in data["qubes"]}
     hints = []
     for name in ("sys-wireguard", "sys-ssh-agent", "sys-bitcoin", "sys-electrs"):
@@ -114,5 +120,6 @@ def conventions(data):
         if (name in nodes and tpl in nodes and nodes[name]["template"] == tpl
                 and nodes[tpl]["class"] == "TemplateVM"):
             hints.append(dict(qube=name, template=tpl, convention="Qusal-like",
-                              evidence="naming_only", managed="unknown"))
+                              evidence="naming_only", managed="unknown",
+                              provenance="unverified"))
     return hints

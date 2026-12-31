@@ -21,3 +21,16 @@ disposable template through its template property. Failure to determine NetVM
 inheritance makes the entire network property unknown. Missing or non-boolean
 backup and provider flags produce null plus a warning. A known false is a
 successful read. No guest is started to resolve an unavailable property.
+
+## Provenance signals
+
+Daedalus never equates a name match with ownership. The `conventions` command
+reports a Qusal-style hint only when three offline signals agree: the qube name,
+the matching `tpl-` template name and the template relationship, and the
+TemplateVM class. Each hint carries `evidence="naming_only"`,
+`managed="unknown"` and `provenance="unverified"`.
+
+Signals that would be stronger — Qubes tags, labels or Salt state records — are
+not part of inventory v1 and are never collected. Salt content is never
+executed, so a hint is a coincidence to review, not proof of management. Do not
+treat a hint as ownership, and do not publish a hint as a verified fact.

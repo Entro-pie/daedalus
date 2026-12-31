@@ -18,7 +18,7 @@ Use [collector review](.agents/skills/daedalus-collector/SKILL.md) for metadata 
 
 - D02: review the API assumptions against Qubes 4.3.2 and add fake DispVM and property-access failure cases. Real testing is reserved for the owner.
 - D06: explore a stricter sharing mode dropping roles and backup settings. Keep the existing schema stable or introduce a documented version.
-- D03: verify the supported Python range in isolated CI. Only Python 3.12 has been tested here.
+- D03: verify the supported Python range in isolated CI. CI exercises 3.10–3.14; only 3.13 has been run locally here.
 - D08: document stronger provenance signals without running untrusted Salt content. Never equate name matching with ownership.
 
 No VPN deployment, package installation in dom0, secret handling, automatic uploads or automatic remediation are in scope for the initial milestone.

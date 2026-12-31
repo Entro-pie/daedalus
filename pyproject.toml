@@ -5,9 +5,31 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "olympelabs-daedalus"
 version = "0.1.0a1"
-requires-python = ">=3.10"
 description = "Read-only Qubes inventory analysis, offline"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Entro-pie" }]
+keywords = ["qubes", "inventory", "offline", "security", "read-only"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: System :: Systems Administration",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Entro-pie/daedalus"
+Issues = "https://github.com/Entro-pie/daedalus/issues"
+Changelog = "https://github.com/Entro-pie/daedalus/blob/main/CHANGELOG.md"
 
 [project.scripts]
 daedalus = "daedalus.cli:main"

@@ -57,6 +57,34 @@ These require a live host and cannot be automated here:
 - A partial read yields `3` with a warning and no raw daemon message.
 - Known template links agree with Qubes Manager.
 
+## Lab runner verification (2026-12-31)
+
+An owner-only lab runner (`ol-test`, not part of this repository) exercised the
+reviewed collector revision over the Qubes Admin API through a dedicated qrexec
+service. It reads only its own fixed literal targets, never enumerates the host
+and returns a public status with at most the affected field categories.
+
+- Frozen revision: `collector/collect.py` SHA-256
+  `d48640a9ef06a024ca4868b31c2673ead3f8e9d6b441af52800e45cf4686a8c0`, identical
+  to the reviewed D02 revision on `main`. The runner rejects any other revision
+  (client exit 4) until the owner updates and re-validates it.
+- Observed: result `pass` with no affected field and client exit 0. The runner
+  did not report a partial read.
+- Environment note: run the client from a plain development shell. A shell that
+  inherits `QREXEC_REMOTE_DOMAIN` makes the same file take its server path and
+  exit 2, so clear that variable first.
+- Still unverified by the runner: a live DispVM and its disposable template
+  reference, a real partial read, dom0 exclusion across the full domain set,
+  the remaining guest classes, inherited NetVM and the vault role. Synthetic
+  doubles cover the DispVM and partial-read paths in `tests/test_dispvm.py`.
+
+An optional integration test, `tests/test_integration.py`, checks the frozen
+revision and the client status mapping. It is disabled by default and runs only
+with `DAEDALUS_INTEGRATION=1` in the owner's authorized qube.
+
+A `pass` applies to the frozen revision only. Any change to the collector
+invalidates the runner until the owner updates and re-validates it.
+
 ## Reporting
 
 Record only the Qubes version, the exit status and field categories. Keep names,

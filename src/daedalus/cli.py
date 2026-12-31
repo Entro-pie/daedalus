@@ -23,9 +23,12 @@ def parser():
         cmd.add_argument("file")
         if name in ("network", "templates"):
             cmd.add_argument("--from", dest="start")
-        if name == "export":
-            mode = cmd.add_mutually_exclusive_group(required=True)
-            mode.add_argument("--private", action="store_true")
+        if name in ("export", "report"):
+            mode = cmd.add_mutually_exclusive_group(required=name == "export")
+            if name == "export":
+                mode.add_argument("--private", action="store_true")
+            mode.add_argument("--strict", action="store_true",
+                              help="Pseudonymize and omit roles and backup settings. Complete input only.")
             mode.add_argument("--sanitize", action="store_true")
         else:
             cmd.add_argument("--sanitize", action="store_true")
@@ -48,9 +51,11 @@ def format_finding(item):
     return f"{item['level']} {item['code']} {item['qube']}" + (f" ({extra})" if extra else "")
 
 
-def report(data):
+def report(data, strict=False):
     status = "complete" if data["complete"] else "partial"
     print(f"# Daedalus · {len(data['qubes'])} qubes · {status}\n")
+    if strict:
+        print("> Limited checks: roles and backup settings omitted. Topology remains.\n")
     print("Configured links only. Live routing, VPN and backup status are not tested.\n")
     print("| Qube | Class | Template | NetVM | Origin | Role |")
     print("|---|---|---|---|---|---|")
@@ -97,7 +102,16 @@ def main(argv=None):
         if args.start and args.sanitize:
             print("Trace an already sanitized file instead", file=sys.stderr)
             return 2
-    if args.sanitize:
+    if getattr(args, "strict", False):
+        if not data["complete"]:
+            print("Strict mode requires a complete inventory. No output generated.", file=sys.stderr)
+            return 3
+        data = sanitize(data)
+        for q in data["qubes"]:
+            q.pop("role", None)
+            q.pop("include_in_backups", None)
+        print("Limited checks: roles and backup settings omitted. Topology remains.", file=sys.stderr)
+    elif args.sanitize:
         data = sanitize(data)
     if args.action == "export":
         print(dumps(data), end="")
@@ -122,7 +136,7 @@ def main(argv=None):
     elif args.action == "conventions":
         print(json.dumps(conventions(data), indent=2))
     elif args.action == "report":
-        report(data)
+        report(data, strict=args.strict)
     else:
         graph = "network" if args.action == "network" else "template"
         if args.operation == "graph":

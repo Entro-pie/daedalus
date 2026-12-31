@@ -36,3 +36,14 @@ Use `python3 run.py export examples/demo.json --sanitize` for pseudonyms or `--p
 - [Schema notes](docs/format.md) · [Agent handoff](AGENTS.md) · [Passage de relais en français](docs/reprise.md).
 
 Public alpha under the [MIT license](LICENSE). Use synthetic data for public issues and pull requests. See [contributor guidance](AGENTS.md). No Qusal implementation is bundled.
+
+## Limited sharing
+
+Use `python3 run.py report examples/alerts.json --strict` or
+`python3 run.py export examples/alerts.json --strict` for complete inputs only.
+The strict view uses pseudonyms and drops role and backup configuration before
+rendering. Those checks cannot run on the reduced data. Review the original
+privately first. Strict mode refuses partial input (exit 3 with empty stdout)
+so it cannot silently erase warnings or mark an incomplete capture as complete.
+Schema v1 is unchanged. Classes, relationships and network settings can still
+identify a system. Never publish real captures automatically.
